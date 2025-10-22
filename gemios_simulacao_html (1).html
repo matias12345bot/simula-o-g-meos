@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Destino dos Gémeos</title>
+<style>
+  body { font-family: Arial, sans-serif; background-color: #f0f4f8; color: #333; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  #game-container { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); max-width: 600px; width: 100%; text-align: center; }
+  button { padding: 12px 20px; margin: 10px; border-radius: 8px; border: none; cursor: pointer; background-color: #4a90e2; color: #fff; font-size: 16px; }
+  button:hover { background-color: #357ab8; }
+  h2 { color: #2c3e50; }
+</style>
+</head>
+<body>
+<div id="game-container">
+  <div id="game-content">
+    <h2>O Destino dos Gémeos</h2>
+    <p>Tu e o teu irmão gémeo nasceram com o mesmo ADN, mas os vossos ambientes foram diferentes. Vamos descobrir como o ambiente moldou quem te tornaste!</p>
+    <button onclick="startGame()">Começar Simulação</button>
+  </div>
+</div>
+<script>
+const questions = [
+  { q: 'Em que tipo de contexto financeiro cresceste?', options: {A:'Estável, sem grandes preocupações', B:'Moderado, algumas dificuldades ocasionais', C:'Instável, situação financeira difícil'}},
+  { q: 'Que tipo de ambiente educativo tiveste?', options: {A:'Escola com apoio individual e estímulo à curiosidade', B:'Escola pública com qualidade média', C:'Escola com poucos recursos e professores sobrecarregados'}},
+  { q: 'Como era o teu grupo de amigos?', options: {A:'Calmos, cooperativos, com objetivos de vida claros', B:'Mistos, boas e más influências', C:'Impulsivos, associados a comportamentos de risco'}},
+  { q: 'Como cuidavas da tua saúde e rotina?', options: {A:'Alimentação equilibrada, exercício e descanso', B:'Alimentação irregular, pouco exercício', C:'Alimentação pobre e maus hábitos de sono'}},
+  { q: 'Quando estavas em dificuldades emocionais, tinhas apoio?', options: {A:'Sim, tinha familiares ou amigos de confiança', B:'Às vezes, mas nem sempre', C:'Não, sentia-me sozinho'}}
+];
+
+let currentQuestion = 0;
+let score = {A:0,B:0,C:0};
+
+function startGame(){
+  currentQuestion = 0;
+  score = {A:0,B:0,C:0};
+  showQuestion();
+}
+
+function showQuestion(){
+  const q = questions[currentQuestion];
+  const content = `<h2>Pergunta ${currentQuestion+1}</h2>
+  <p>${q.q}</p>
+  <button onclick="answer('A')">${q.options.A}</button>
+  <button onclick="answer('B')">${q.options.B}</button>
+  <button onclick="answer('C')">${q.options.C}</button>`;
+  document.getElementById('game-content').innerHTML = content;
+}
+
+function answer(option){
+  score[option]++;
+  currentQuestion++;
+  if(currentQuestion < questions.length){
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+  let result = '';
+  let description = '';
+  if(score.A >= score.B && score.A >= score.C){
+    result = '🌿 Ambiente Favorável';
+    description = `Cresceste num ambiente estável e seguro, o que permitiu que a tua genética se expressasse de forma positiva. Tornaste-te uma pessoa equilibrada, empática e criativa, com boa saúde emocional e mental.`;
+  } else if(score.B >= score.A && score.B >= score.C){
+    result = '🌤️ Ambiente Misto';
+    description = `O teu desenvolvimento foi influenciado por ambientes com altos e baixos. És criativo e empático, mas com momentos de ansiedade e instabilidade. Mostras grande adaptabilidade.`;
+  } else {
+    result = '🌪️ Ambiente Adverso';
+    description = `Cresceste num contexto desafiante, e isso moldou a tua forma de estar. És resiliente e determinado, mas também emocionalmente intenso e mais vulnerável ao stress.`;
+  }
+  const content = `<h2>${result}</h2>
+  <p>${description}</p>
+  <button onclick="startGame()">Jogar Novamente</button>`;
+  document.getElementById('game-content').innerHTML = content;
+}
+</script>
+</body>
+</html>
